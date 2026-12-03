@@ -19,7 +19,7 @@ rem false = show completely empty directories as \<empty_dir>
 set "skipEmptyDirectories=false"
 
 rem Directory names to skip at any depth
-set "skipDirs=scss dist .git node_modules .angular .vscode classes output assets"
+set "skipDirs=scss dist .git node_modules .angular .vscode classes output assets bin"
 
 rem ============================================================
 rem Optional command-line flags
