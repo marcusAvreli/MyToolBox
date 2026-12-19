@@ -164,7 +164,8 @@
 	Verify its contents:
 	tar -tzf /home/admin/m1008b-activation-output-*.tar.gz
 	
-
+	one liner to execute the same
+	archive="/home/admin/$(basename "$(pwd)")-output-$(date +%Y%m%d-%H%M%S).tar.gz"; tar -czf "$archive" output/ && ls -lh "$archive" && tar -tzf "$archive"
 +-------------------------------------------------------+
 |									=====16_of_37======	|
 |	CHECK JAVA THREADS									|
