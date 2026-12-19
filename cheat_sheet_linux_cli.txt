@@ -149,6 +149,21 @@
 	#UNTAR
 		tar cvf name_of_archive.tar
 
++-------------------------------------------------------+
+|									=====15_of_37======	|
+|	TAR Whole Directory with timestamp					|
+|														|
++-------------------------------------------------------+
+	tar -czf /home/admin/m1008b-activation-output-$(date +%Y%m%d-%H%M%S).tar.gz output/
+
+
+	Verify the generated archive:
+	ls -lh /home/admin/m1008b-activation-output-*.tar.gz
+
+
+	Verify its contents:
+	tar -tzf /home/admin/m1008b-activation-output-*.tar.gz
+	
 
 +-------------------------------------------------------+
 |									=====16_of_37======	|
