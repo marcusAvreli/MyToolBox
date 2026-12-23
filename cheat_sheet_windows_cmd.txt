@@ -1,334 +1,521 @@
-+-------------------------------------------------------+
-|									======1_of_26======	|
-|	CREATE MULTIPLE SUB-DIRECTORIES						|
-|														|
-+-------------------------------------------------------+
-	md data\rs1 data\rs2 data\rs3
++--------------------------------------------------------------------+
+|                                                ======1_of_32====== |
+| CREATE MULTIPLE SUB-DIRECTORIES                                    |
+|                                                                    |
++--------------------------------------------------------------------+
+
+Description: Create several nested directories in one command.
+
+Example(s):
+
+    md data\rs1 data\rs2 data\rs3
 
 
-+-------------------------------------------------------+
-|									======2_of_26======	|
-|	CREATE EMPTY FILE									|
-|														|
-+-------------------------------------------------------+
-	type nul > src\index.ts
++--------------------------------------------------------------------+
+|                                                ======2_of_32====== |
+| CREATE EMPTY FILE                                                  |
+|                                                                    |
++--------------------------------------------------------------------+
+
+Description: Create an empty file (overwrites an existing file).
+
+Example(s):
+
+    type nul > src\index.ts
 
 
-+-------------------------------------------------------+
-|									======3_of_26======	|
-|	SEARCH												|
-|														|
-+-------------------------------------------------------+
-	1. SEARCH STRING IN FILE RECURCIVELY	
-		findstr /sin /c:"AnnotationResolver" "C:\Users\User\eclipse-workspace\*.java"
-		findstr /sin /c:"ColumnDefinition" "C:\Users\User\eclipse-workspace\*.java" > "C:\Users\User\output.txt"
++--------------------------------------------------------------------+
+|                                                ======3_of_32====== |
+| SEARCH                                                             |
+|                                                                    |
++--------------------------------------------------------------------+
 
-	2. FIND STRING SKIPPING DIRECTORIES
-		findstr /sin /c:"addTable" "C:\Users\User\gtable\dynagent\*.java" | findstr /liv "\\server\\ \\Nucleo"	
-		findstr /sin /c:"idmRestBackEnd.jar" "C:\Users\User\eclipse-workspace\*.xml" | findstr /liv "\\server\\ \\Nucleo\\ \\test\\ \\ruleengine\\ \\updaters\\ \\importers\\ \\xml\\ \\gtable\\ \\.metadata"
+Description: Search file contents or locate files, excluding selected paths.
 
-		findstr /sin /c:"idmRestBackEnd" "C:\Users\User\angularDev\*.ts" | findstr /liv "\\node_modules\\ \\.docker\\ \\server\\ \\Great-Angular\\ \\e2e\\ \\assets\\ \\dist\\ \\great-big-example-application\\ \\.git"
-		
-		findstr /sin /c:"idmRestBackEnd" "C:\Users\User\angular15\*.ts" | findstr /liv "\\node_modules\\ \\.docker\\ \\server\\ \\Great-Angular\\ \\e2e\\ \\assets\\ \\dist\\ \\great-big-example-application \\.git"
-		
-		findstr /sin /c:"404" "C:\Users\user\Downloads\apache-tomcat-9.0.97\apache-tomcat-9.0.97" | findstr /liv "\\node_modules\\ \\.docker\\ \\server\\ \\Great-Angular\\ \\e2e\\ \\assets\\ \\dist\\ \\great-big-example-application \\.git"
-		
+Example(s):
 
-		JAVASCRIPT SEARCH IN CMD
-		findstr /sin /c:"node-sass-import" "C:\Users\User\nodeJSDev\mgComponents\*.js" | findstr /liv "\\node_modules\\ \\dist\\ \\assets\\"
-	3. FIND FILE SKIPPING DIRECTORIES
-		(source: https://stackoverflow.com/questions/54978756/exclude-windows-folder-in-cmd-search)
-		dir /S /B /A:-D *.mp3 *.mp4 *.jpg | findstr /V /I /C:"\\Microsoft\\" /C:"\\Windows\\" > "C:\output.txt"
-		dir /S /B /A:-D /c:"AccessRequestRunner" "C:\Users\markg\OneDrive\Desktop\identityiq-8.4\identityiq2\*.js" | findstr /V /I /C:"\\Microsoft\\" /C:"\\Windows\\"
+    1. SEARCH STRING IN FILE RECURCIVELY
+            findstr /sin /c:"AnnotationResolver" "C:\Users\User\eclipse-workspace\*.java"
+            findstr /sin /c:"ColumnDefinition" "C:\Users\User\eclipse-workspace\*.java" > "C:\Users\User\output.txt"
 
-+-------------------------------------------------------+
-|									======4_of_26======	|
-|	LIST DIRECTORY NAMES  ONLY IN CURRENT LEVEL			|
-|														|
-+-------------------------------------------------------+
-	(source: https://superuser.com/questions/1104377/windows-command-prompt-dir-what-option-shows-only-directories-and-not-files )
-	dir /B /AD
+        2. FIND STRING SKIPPING DIRECTORIES
+            findstr /sin /c:"addTable" "C:\Users\User\gtable\dynagent\*.java" | findstr /liv "\\server\\ \\Nucleo"
+            findstr /sin /c:"idmRestBackEnd.jar" "C:\Users\User\eclipse-workspace\*.xml" | findstr /liv "\\server\\ \\Nucleo\\ \\test\\ \\ruleengine\\ \\updaters\\ \\importers\\ \\xml\\ \\gtable\\ \\.metadata"
+
+            findstr /sin /c:"idmRestBackEnd" "C:\Users\User\angularDev\*.ts" | findstr /liv "\\node_modules\\ \\.docker\\ \\server\\ \\Great-Angular\\ \\e2e\\ \\assets\\ \\dist\\ \\great-big-example-application\\ \\.git"
+
+            findstr /sin /c:"idmRestBackEnd" "C:\Users\User\angular15\*.ts" | findstr /liv "\\node_modules\\ \\.docker\\ \\server\\ \\Great-Angular\\ \\e2e\\ \\assets\\ \\dist\\ \\great-big-example-application \\.git"
+
+            findstr /sin /c:"404" "C:\Users\user\Downloads\apache-tomcat-9.0.97\apache-tomcat-9.0.97" | findstr /liv "\\node_modules\\ \\.docker\\ \\server\\ \\Great-Angular\\ \\e2e\\ \\assets\\ \\dist\\ \\great-big-example-application \\.git"
 
 
-+-------------------------------------------------------+
-|									 =====5_of_26======	|
-|	LIST FILE NAMES ONLY  IN CURRENT LEVEL				|
-|														|
-+-------------------------------------------------------+
-	dir /b /a-d
-
-+-------------------------------------------------------+
-|									 =====5_of_26======	|
-|	COMMANDS HISTORY									|
-|														|
-+-------------------------------------------------------+
-	doskey /history
+            JAVASCRIPT SEARCH IN CMD
+            findstr /sin /c:"node-sass-import" "C:\Users\User\nodeJSDev\mgComponents\*.js" | findstr /liv "\\node_modules\\ \\dist\\ \\assets\\"
+        3. FIND FILE SKIPPING DIRECTORIES
+            (source: https://stackoverflow.com/questions/54978756/exclude-windows-folder-in-cmd-search)
+            dir /S /B /A:-D *.mp3 *.mp4 *.jpg | findstr /V /I /C:"\\Microsoft\\" /C:"\\Windows\\" > "C:\output.txt"
+            dir /S /B /A:-D /c:"AccessRequestRunner" "C:\Users\markg\OneDrive\Desktop\identityiq-8.4\identityiq2\*.js" | findstr /V /I /C:"\\Microsoft\\" /C:"\\Windows\\"
 
 
-+-------------------------------------------------------+
-|									 =====6_of_26======	|
-|	COMPARE TWO LISTS									|
-|														|
-+-------------------------------------------------------+
-	(source: //https://stackoverflow.com/questions/18466830/how-to-compare-two-lists-using-cli)
-	for /f "delims=" %A in (list1.txt) do @find "%A" "list2.txt" >nul2>nul || echo.%A>>list3.txt
-	https://stackoverflow.com/questions/6257948/copy-a-list-txt-of-files
++--------------------------------------------------------------------+
+|                                                ======4_of_32====== |
+| LIST DIRECTORY NAMES ONLY IN CURRENT LEVEL                         |
+|                                                                    |
++--------------------------------------------------------------------+
+
+Description: List only directories at the current level.
+
+Example(s):
+
+    (source: https://superuser.com/questions/1104377/windows-command-prompt-dir-what-option-shows-only-directories-and-not-files )
+        dir /B /AD
 
 
-+-------------------------------------------------------+
-|									 =====7_of_26======	|
-|	READ CSV											|
-|														|
-+-------------------------------------------------------+	
-	https://stackoverflow.com/questions/24927944/read-csv-file-through-windows-batch-file-and-create-txt-file		
-	https://stackoverflow.com/questions/20076262/findstr-and-skipping-folders
++--------------------------------------------------------------------+
+|                                                ======5_of_32====== |
+| LIST FILE NAMES ONLY IN CURRENT LEVEL                              |
+|                                                                    |
++--------------------------------------------------------------------+
 
-	The following script will not bother scanning the "%basedir%\Projects" or "%basedir%\Archive" folders.
+Description: List only files at the current level.
 
-		@echo off
-		setlocal EnableDelayedExpansion
-		set basedir=C:\folder
+Example(s):
 
-		>"%basedir%\Projects\list.txt" (
-		  findstr /mil request "%basedir%\*"
-		  for /f "eol=: delims=" %%F in (
-			'dir /a:d-h /b %basedir% ^| findstr /vixl "projects archive"'
-		  ) do findstr /smil request "%basedir%\%%F\*"
-		)
-	If you want to skip all folders named "Projects" or "Archive", regardless where they appear in the tree, then:
-
-		@echo off
-		setlocal EnableDelayedExpansion
-		set basedir=C:\folder
-
-		>"%basedir%\Projects\list.txt" (
-		  findstr /mil request "%basedir%\*"
-		  for /f "eol=: delims=" %%F in (
-			'dir /s /a:d-h /b %basedir% ^| findstr /vir "[\\]projects[\\] [\\]archive[\\] [\\]projects$ [\\]archive$"'
-		  ) do findstr /mil request "%%F\*"
-		)
+    dir /b /a-d
 
 
++--------------------------------------------------------------------+
+|                                                ======6_of_32====== |
+| COMMANDS HISTORY                                                   |
+|                                                                    |
++--------------------------------------------------------------------+
 
-+-------------------------------------------------------+
-|									 =====8_of_26======	|
-|	NUMBER OF FILES IN DIRECTORY RECURCIVELY			|
-|														|
-+-------------------------------------------------------+
-	dir /a:-d /s /b "<path-to-directory>" | find /c ":"
+Description: Display command history for the current CMD session.
 
+Example(s):
 
-+-------------------------------------------------------+
-|									 =====9_of_26======	|
-|	NUMBER OF SUB-DIRECTORIES IN DIRECTORY RECURCIVELY	|
-|														|
-+-------------------------------------------------------+
-	dir /a:d /s /b "<path-to-directory>" | find /c ":"
+    doskey /history
 
 
-+-------------------------------------------------------+
-|									=====10_of_26======	|
-|	KILL ALL JAVA ON WINDOWS							|
-|														|
-+-------------------------------------------------------+
-	taskkill /f /im jqs.exe 
-	taskkill /f /im javaw.exe 
-	taskkill /f /im java.exe
++--------------------------------------------------------------------+
+|                                                ======7_of_32====== |
+| COMPARE TWO LISTS                                                  |
+|                                                                    |
++--------------------------------------------------------------------+
+
+Description: Compare two text lists and report unmatched entries.
+
+Example(s):
+
+    (source: //https://stackoverflow.com/questions/18466830/how-to-compare-two-lists-using-cli)
+        for /f "delims=" %A in (list1.txt) do @find "%A" "list2.txt" >nul2>nul || echo.%A>>list3.txt
+        https://stackoverflow.com/questions/6257948/copy-a-list-txt-of-files
 
 
++--------------------------------------------------------------------+
+|                                                ======8_of_32====== |
+| READ CSV                                                           |
+|                                                                    |
++--------------------------------------------------------------------+
+
+Description: Read CSV references and search while excluding folders.
+
+Example(s):
+
+    https://stackoverflow.com/questions/24927944/read-csv-file-through-windows-batch-file-and-create-txt-file
+        https://stackoverflow.com/questions/20076262/findstr-and-skipping-folders
+
+        The following script will not bother scanning the "%basedir%\Projects" or "%basedir%\Archive" folders.
+
+            @echo off
+            setlocal EnableDelayedExpansion
+            set basedir=C:\folder
+
+            >"%basedir%\Projects\list.txt" (
+              findstr /mil request "%basedir%\*"
+              for /f "eol=: delims=" %%F in (
+                'dir /a:d-h /b %basedir% ^| findstr /vixl "projects archive"'
+              ) do findstr /smil request "%basedir%\%%F\*"
+            )
+        If you want to skip all folders named "Projects" or "Archive", regardless where they appear in the tree, then:
+
+            @echo off
+            setlocal EnableDelayedExpansion
+            set basedir=C:\folder
+
+            >"%basedir%\Projects\list.txt" (
+              findstr /mil request "%basedir%\*"
+              for /f "eol=: delims=" %%F in (
+                'dir /s /a:d-h /b %basedir% ^| findstr /vir "[\\]projects[\\] [\\]archive[\\] [\\]projects$ [\\]archive$"'
+              ) do findstr /mil request "%%F\*"
+            )
 
 
-+-------------------------------------------------------+
-|									=====10_of_26======	|
-|	KILL TOMCAT PROCESS ON WINDOWS						|
-|														|
-+-------------------------------------------------------+
-	https://stackoverflow.com/questions/48198/how-do-i-find-out-which-process-is-listening-on-a-tcp-or-udp-port-on-windows
-	##using netstat. -o column shows owning process id. lets say 33800
-	netstat -a -n -o  | findstr :8080	
-	
-	##check if process id really exists
-	tasklist /fi "pid eq 33800"
-	
-	##kill the process
-	taskkill /F /PID 33800
-	
++--------------------------------------------------------------------+
+|                                                ======9_of_32====== |
+| COUNT FILES IN DIRECTORY RECURSIVELY                               |
+|                                                                    |
++--------------------------------------------------------------------+
 
-+-------------------------------------------------------+
-|									=====11_of_26======	|
-|	KILL BY PORT NUMBER									|
-|														|
-+-------------------------------------------------------+
-	//https://stackoverflow.com/questions/41716833/getting-an-error-listen-eaddrinuse-3000-on-windows-machine
-	netstat -a -o -n | findstr :3000
-	taskkill /F /PID (yourprocessID)
+Description: Count files recursively.
 
-+-------------------------------------------------------+
-|									=====11_of_26======	|
-|	KILL JAVA PPROCESS									|
-|														|
-+-------------------------------------------------------+
-	squirrel client squirrel_sql
-	jps -l
+Example(s):
 
-		13888 net.sourceforge.squirrel_sql.client.Main
-		23504 Eclipse
-		24976 org.eclipse.lemminx.XMLServerLauncher
-		31420 jdk.jcmd/sun.tools.jps.Jps
-
-	taskkill /F /PID 13888
-
-	for /f "tokens=1" %i in ('jps -l ^| findstr /I "net.sourceforge.squirrel_sql.client.Main"') do taskkill /F /PID %i
-+-------------------------------------------------------+
-|									=====12_of_26======	|
-|	KILL EXECUTABLE										|
-|														|
-+-------------------------------------------------------+
-//https://superuser.com/questions/232703/taskkill-exe-dont-throw-an-error-if-the-process-is-not-running
-	tasklist | find /i "w3wp.exe" && taskkill /im w3wp.exe /F || echo process "w3wp.exe" not running.
-	
-
-+-------------------------------------------------------+
-|									=====13_of_26======	|
-|	POWERSHELL											|
-|														|
-+-------------------------------------------------------+
-	Get Version of powershell
-		Get-Host | Select-Object Version
+    dir /a:-d /s /b "<path-to-directory>" | find /c ":"
 
 
-+-------------------------------------------------------+
-|									=====14_of_26======	|
-|	FIND STRING IN DIRECTORY FILES RECURSIVELY			|
-|														|
-+-------------------------------------------------------+
-	Batch
++--------------------------------------------------------------------+
+|                                               ======10_of_32====== |
+| COUNT SUBDIRECTORIES RECURSIVELY                                   |
+|                                                                    |
++--------------------------------------------------------------------+
 
-		@ECHO OFF
-		for /F %%i in (pattern.txt) do (
-		echo Files containing %%i
-		findstr /M /C:%%i /I /S *.java > output.txt
-		)
-		ECHO Finished execution.
-		PAUSE
+Description: Count subdirectories recursively.
 
-+-------------------------------------------------------+
-|									=====14_of_26======	|
-|	FIND DIRECTORY ANYWHERE ON DISK						|
-|														|
-+-------------------------------------------------------+
-	dir C:\*devWebUI* /s /b /ad
+Example(s):
 
-+-------------------------------------------------------+
-|									=====15_of_26======	|
-|	FIND_CLASS_IN_JAR									|
-|														|
-+-------------------------------------------------------+
-	Find classes in jars
-	for /R %G in (*.jar) do @jar -tvf "%G" | find "ClassName" > NUL && echo %G
+    dir /a:d /s /b "<path-to-directory>" | find /c ":"
 
 
-+-------------------------------------------------------+
-|									=====16_of_26======	|
-|	WINDOWS LIST OF DIRECTORIES INCLUDING FILES			|
-|														|
-+-------------------------------------------------------+
-	dir /s /w/ /p /b c:\build1.0 > output.txt
++--------------------------------------------------------------------+
+|                                               ======11_of_32====== |
+| KILL ALL JAVA ON WINDOWS                                           |
+|                                                                    |
++--------------------------------------------------------------------+
+
+Description: Force-stop Java processes by executable name.
+
+Example(s):
+
+    taskkill /f /im jqs.exe
+        taskkill /f /im javaw.exe
+        taskkill /f /im java.exe
 
 
-+-------------------------------------------------------+
-|									=====17_of_26======	|
-|	REMOVE DIRECTORY RECURSIVELY						|
-|														|
-+-------------------------------------------------------+
-	rmdir c:\test /s/d
-	rd /s/q test
++--------------------------------------------------------------------+
+|                                               ======12_of_32====== |
+| KILL TOMCAT PROCESS ON WINDOWS                                     |
+|                                                                    |
++--------------------------------------------------------------------+
+
+Description: Identify the process using Tomcat port 8080 and stop it.
+
+Example(s):
+
+    https://stackoverflow.com/questions/48198/how-do-i-find-out-which-process-is-listening-on-a-tcp-or-udp-port-on-windows
+        ##using netstat. -o column shows owning process id. lets say 33800
+        netstat -a -n -o  | findstr :8080
+
+        ##check if process id really exists
+        tasklist /fi "pid eq 33800"
+
+        ##kill the process
+        taskkill /F /PID 33800
 
 
-+-------------------------------------------------------+
-|									=====18_of_26======	|
-|	REMOVE FILES ONLY RECURSIVELY						|
-|														|
-+-------------------------------------------------------+
-	/s - recurcively
-	/q - without prompt
-	del c:\test /s/q
++--------------------------------------------------------------------+
+|                                               ======13_of_32====== |
+| KILL BY PORT NUMBER                                                |
+|                                                                    |
++--------------------------------------------------------------------+
+
+Description: Identify and stop a process using a specified port.
+
+Example(s):
+
+    //https://stackoverflow.com/questions/41716833/getting-an-error-listen-eaddrinuse-3000-on-windows-machine
+        netstat -a -o -n | findstr :3000
+        taskkill /F /PID (yourprocessID)
 
 
-+-------------------------------------------------------+
-|									=====19_of_26======	|
-|	16. RUN CMD AS ADMIN								|
-|														|
-+-------------------------------------------------------+
-	runas /user:Administrator cmd
++--------------------------------------------------------------------+
+|                                               ======14_of_32====== |
+| KILL JAVA PROCESS                                                  |
+|                                                                    |
++--------------------------------------------------------------------+
+
+Description: Identify Java processes by class name and stop a selected process.
+
+Example(s):
+
+    squirrel client squirrel_sql
+        jps -l
+
+            13888 net.sourceforge.squirrel_sql.client.Main
+            23504 Eclipse
+            24976 org.eclipse.lemminx.XMLServerLauncher
+            31420 jdk.jcmd/sun.tools.jps.Jps
+
+        taskkill /F /PID 13888
+
+        for /f "tokens=1" %i in ('jps -l ^| findstr /I "net.sourceforge.squirrel_sql.client.Main"') do taskkill /F /PID %i
 
 
-+-------------------------------------------------------+
-|									=====20_of_26======	|
-|	NET USER											|
-|														|
-+-------------------------------------------------------+
-	net user <SAMACCOUNT_NAME> /DOMAIN
++--------------------------------------------------------------------+
+|                                               ======15_of_32====== |
+| KILL EXECUTABLE                                                    |
+|                                                                    |
++--------------------------------------------------------------------+
+
+Description: Stop an executable if it is running.
+
+Example(s):
+
+    //https://superuser.com/questions/232703/taskkill-exe-dont-throw-an-error-if-the-process-is-not-running
+        tasklist | find /i "w3wp.exe" && taskkill /im w3wp.exe /F || echo process "w3wp.exe" not running.
 
 
-+-------------------------------------------------------+
-|									=====21_of_26======	|
-|	CHANGE THE DISPLAY NAME OF A SERVICE				|
-|														|
-+-------------------------------------------------------+
-	Stop service
-	sc config "Old service name" displayname= "New service name"
-	https://technet.microsoft.com/en-us/library/bb490995.aspx
-		*make sure you have a space between the = and the new name (ie. displayname= "New Name", NOT displayname="New Name")
++--------------------------------------------------------------------+
+|                                               ======16_of_32====== |
+| POWERSHELL                                                         |
+|                                                                    |
++--------------------------------------------------------------------+
+
+Description: Display the PowerShell host version.
+
+Example(s):
+
+    Get Version of powershell
+            Get-Host | Select-Object Version
 
 
-+-------------------------------------------------------+
-|									=====22_of_26======	|
-|	CHANGE THE EXECUTABLE OF A SERVICE					|
-|														|
-+-------------------------------------------------------+
-	sc config "Service name" binpath= "C:\path\to\executable\here"
-	https://technet.microsoft.com/en-us/library/bb490995.aspx
-		*make sure you have a space between the = and the new name (ie. displayname= "New Name", NOT displayname="New Name")
++--------------------------------------------------------------------+
+|                                               ======17_of_32====== |
+| FIND STRING IN DIRECTORY FILES RECURSIVELY                         |
+|                                                                    |
++--------------------------------------------------------------------+
 
-	
-+-------------------------------------------------------+
-|									=====23_of_26======	|
-|	RESTART SERVICE										|
-|														|
-+-------------------------------------------------------+
-	https://stackoverflow.com/questions/7831519/how-to-restart-service-using-command-prompt
-	net stop "my service name"
-	net start "my service name"
-	
-	net.exe stop "servicename" && net.exe start "servicename"
+Description: Search Java files for patterns listed in a text file.
 
-	net stop "service name" && net start "service name"
+Example(s):
+
+    Batch
+
+            @ECHO OFF
+            for /F %%i in (pattern.txt) do (
+            echo Files containing %%i
+            findstr /M /C:%%i /I /S *.java > output.txt
+            )
+            ECHO Finished execution.
+            PAUSE
 
 
-+-------------------------------------------------------+
-|									=====24_of_26======	|
-|	WINDOWS + R CMD										|
-|														|
-+-------------------------------------------------------+
++--------------------------------------------------------------------+
+|                                               ======18_of_32====== |
+| FIND DIRECTORY ANYWHERE ON DISK                                    |
+|                                                                    |
++--------------------------------------------------------------------+
 
-==1===> open system properites from cmd
-		sysdm.cpl
-		
-		
-+-------------------------------------------------------+
-|									=====25_of_26======	|
-| RESTART REMOTE MACHINE FROM LOCAL MACHINE				|
-|														|
-+-------------------------------------------------------+
-	shutdown /r /m \\<hostname> \t 1
+Description: Locate directories by name anywhere on a drive.
 
-+-------------------------------------------------------+
-|									=====26_of_26======	|
-| SHOW PASSWORD OF WIFI									|
-|														|
-+-------------------------------------------------------+
-	netsh wlan show profile
-	netsh wlan show profile name="ProfileName" key=clear
-	
-	
+Example(s):
+
+    dir C:\*devWebUI* /s /b /ad
+
+
++--------------------------------------------------------------------+
+|                                               ======19_of_32====== |
+| FIND CLASS IN JAR                                                  |
+|                                                                    |
++--------------------------------------------------------------------+
+
+Description: Search JAR archives for a class name.
+
+Example(s):
+
+    Find classes in jars
+        for /R %G in (*.jar) do @jar -tvf "%G" | find "ClassName" > NUL && echo %G
+
+
++--------------------------------------------------------------------+
+|                                               ======20_of_32====== |
+| WINDOWS LIST OF DIRECTORIES INCLUDING FILES                        |
+|                                                                    |
++--------------------------------------------------------------------+
+
+Description: List files and directories recursively and redirect output.
+
+Example(s):
+
+    dir /s /w/ /p /b c:\build1.0 > output.txt
+
+
++--------------------------------------------------------------------+
+|                                               ======21_of_32====== |
+| REMOVE DIRECTORY RECURSIVELY                                       |
+|                                                                    |
++--------------------------------------------------------------------+
+
+Description: Remove a directory and its contents.
+
+Example(s):
+
+    rmdir c:\test /s/d
+        rd /s/q test
+
+
++--------------------------------------------------------------------+
+|                                               ======22_of_32====== |
+| REMOVE FILES ONLY RECURSIVELY                                      |
+|                                                                    |
++--------------------------------------------------------------------+
+
+Description: Delete files recursively without confirmation.
+
+Example(s):
+
+    /s - recurcively
+        /q - without prompt
+        del c:\test /s/q
+
+
++--------------------------------------------------------------------+
+|                                               ======23_of_32====== |
+| RUN CMD AS ADMINISTRATOR                                           |
+|                                                                    |
++--------------------------------------------------------------------+
+
+Description: Start CMD using the Administrator account.
+
+Example(s):
+
+    runas /user:Administrator cmd
+
+
++--------------------------------------------------------------------+
+|                                               ======24_of_32====== |
+| NET USER                                                           |
+|                                                                    |
++--------------------------------------------------------------------+
+
+Description: Display information about a domain user.
+
+Example(s):
+
+    net user <SAMACCOUNT_NAME> /DOMAIN
+
+
++--------------------------------------------------------------------+
+|                                               ======25_of_32====== |
+| CHANGE THE DISPLAY NAME OF A SERVICE                               |
+|                                                                    |
++--------------------------------------------------------------------+
+
+Description: Change the display name of a Windows service.
+
+Example(s):
+
+    Stop service
+        sc config "Old service name" displayname= "New service name"
+        https://technet.microsoft.com/en-us/library/bb490995.aspx
+            *make sure you have a space between the = and the new name (ie. displayname= "New Name", NOT displayname="New Name")
+
+
++--------------------------------------------------------------------+
+|                                               ======26_of_32====== |
+| CHANGE THE EXECUTABLE OF A SERVICE                                 |
+|                                                                    |
++--------------------------------------------------------------------+
+
+Description: Change the executable path of a Windows service.
+
+Example(s):
+
+    sc config "Service name" binpath= "C:\path\to\executable\here"
+        https://technet.microsoft.com/en-us/library/bb490995.aspx
+            *make sure you have a space between the = and the new name (ie. displayname= "New Name", NOT displayname="New Name")
+
+
++--------------------------------------------------------------------+
+|                                               ======27_of_32====== |
+| RESTART SERVICE                                                    |
+|                                                                    |
++--------------------------------------------------------------------+
+
+Description: Stop and start a Windows service.
+
+Example(s):
+
+    https://stackoverflow.com/questions/7831519/how-to-restart-service-using-command-prompt
+        net stop "my service name"
+        net start "my service name"
+
+        net.exe stop "servicename" && net.exe start "servicename"
+
+        net stop "service name" && net start "service name"
+
+
++--------------------------------------------------------------------+
+|                                               ======28_of_32====== |
+| WINDOWS + R / CMD                                                  |
+|                                                                    |
++--------------------------------------------------------------------+
+
+Description: Open System Properties from CMD or Windows Run.
+
+Example(s):
+
+    ==1===> open system properites from cmd
+            sysdm.cpl
+
+
++--------------------------------------------------------------------+
+|                                               ======29_of_32====== |
+| RESTART REMOTE MACHINE FROM LOCAL MACHINE                          |
+|                                                                    |
++--------------------------------------------------------------------+
+
+Description: Restart a remote Windows machine.
+
+Example(s):
+
+    shutdown /r /m \\<hostname> \t 1
+
+
++--------------------------------------------------------------------+
+|                                               ======30_of_32====== |
+| SHOW PASSWORD OF WIFI                                              |
+|                                                                    |
++--------------------------------------------------------------------+
+
+Description: Display saved Wi-Fi profiles and their security information.
+
+Example(s):
+
+    netsh wlan show profile
+        netsh wlan show profile name="ProfileName" key=clear
+
+
++--------------------------------------------------------------------+
+|                                               ======31_of_32====== |
+| OUTPUT FILE NAMED AFTER CURRENT DIRECTORY                          |
+|                                                                    |
++--------------------------------------------------------------------+
+
+Description: Export Git tracked files to a filename based on the current directory.
+
+Example(s):
+
+    executes command of git ls-files and make output file with name having parent directory
+    for %I in ("%CD%") do git ls-files > "%~nxI_output.txt"
+
+    for %I in ("%CD%") do (echo Absolute_Path: %CD% & git ls-files) > "%~nxI_output.txt"
+
+
++--------------------------------------------------------------------+
+|                                               ======32_of_32====== |
+| NET USE - NETWORK CONNECTIONS                                      |
+|                                                                    |
++--------------------------------------------------------------------+
+
+Description: Inspect a remote share connection or list all network connections.
+
+Example(s):
+
+    Check whether a remote share connection exists:
+
+    net use \\remote_host_name\D$
+
+    List all network connections:
+
+    net use
