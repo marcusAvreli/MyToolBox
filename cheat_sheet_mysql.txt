@@ -1,115 +1,244 @@
-+-------------------------------------------------------+
-|											=====1====	|
-|	CREATE TABLE										|
-|														|
-+-------------------------------------------------------+
-	--with id column	
-	CREATE TABLE regions (
-		region_id INT (11) AUTO_INCREMENT PRIMARY KEY,
-		region_name VARCHAR (25) DEFAULT NULL
-	);
++--------------------------------------------------------------------+
+|                                                ======1_of_13====== |
+| CREATE TABLE                                                       |
+|                                                                    |
++--------------------------------------------------------------------+
 
-	CREATE TABLE IF NOT EXISTS tbl_rprt_uv (
-		id varchar(32) NOT NULL
-		,rprt_id varchar(32) NOT NULL
-		,name varchar(255)
-		,display_name varchar(255)
-		,description varchar(255)
-		,CONSTRAINT FK_RPRT_UV FOREIGN KEY (rprt_id)  REFERENCES tbl_rprt(id) ON DELETE cascade
-		, PRIMARY KEY (ID)
-	)
+Description: Create tables with primary keys, foreign keys or unique constraints.
 
-	CREATE TABLE IF NOT EXISTS tbl_all_objects (
-		name varchar(255) NOT NULL,
-		type varchar(255) not null,
-		UNIQUE (name)
-	);
+Example(s):
 
+    --with id column
+    CREATE TABLE regions (
+        region_id INT (11) AUTO_INCREMENT PRIMARY KEY,
+        region_name VARCHAR (25) DEFAULT NULL
+    );
 
-+-------------------------------------------------------+
-|											=====2====	|
-|	ADD COLUMN											|
-|														|
-+-------------------------------------------------------+
-	ALTER TABLE tbl_rprt_uvc ADD id varchar(32) not null
+    CREATE TABLE IF NOT EXISTS tbl_rprt_uv (
+        id varchar(32) NOT NULL
+        ,rprt_id varchar(32) NOT NULL
+        ,name varchar(255)
+        ,display_name varchar(255)
+        ,description varchar(255)
+        ,CONSTRAINT FK_RPRT_UV FOREIGN KEY (rprt_id)  REFERENCES tbl_rprt(id) ON DELETE cascade
+        , PRIMARY KEY (ID)
+    )
+
+    CREATE TABLE IF NOT EXISTS tbl_all_objects (
+        name varchar(255) NOT NULL,
+        type varchar(255) not null,
+        UNIQUE (name)
+    );
 
 
-+-------------------------------------------------------+
-|											=====3====	|
-|	MODIFY EXISTING COLUMN								|
-|														|
-+-------------------------------------------------------+
-	ALTER TABLE tbl_rprt MODIFY name varchar(255);
++--------------------------------------------------------------------+
+|                                                ======2_of_13====== |
+| ADD COLUMN                                                         |
+|                                                                    |
++--------------------------------------------------------------------+
 
-	--Make Column Integer Boolean
-	ALTER TABLE tbl_rprt_field MODIFY not_visible tinyint(1);
-	
+Description: Add a column to an existing table.
 
-+-------------------------------------------------------+
-|											=====4====	|
-|	RENAME EXISTING COLUMN								|
-|														|
-+-------------------------------------------------------+
-	ALTER TABLE tbl_rprt_field RENAME COLUMN rprt_name TO rprt_id;
-	
-	
-+-------------------------------------------------------+
-|											=====5====	|
-|	DROP EXISTING COLUMN								|
-|														|
-+-------------------------------------------------------+
-	ALTER TABLE tbl_report_type DROP  description;
+Example(s):
+
+    ALTER TABLE tbl_rprt_uvc ADD id varchar(32) not null
 
 
-+-------------------------------------------------------+
-|											=====6====	|
-|	ADD PRIMARY KEY										|
-|														|
-+-------------------------------------------------------+
-	ALTER TABLE tbl_rprt_uvc ADD PRIMARY KEY (ID);
++--------------------------------------------------------------------+
+|                                                ======3_of_13====== |
+| MODIFY EXISTING COLUMN                                             |
+|                                                                    |
++--------------------------------------------------------------------+
+
+Description: Modify the data type or definition of an existing column.
+
+Example(s):
+
+    ALTER TABLE tbl_rprt MODIFY name varchar(255);
+
+    --Make Column Integer Boolean
+    ALTER TABLE tbl_rprt_field MODIFY not_visible tinyint(1);
 
 
-+-------------------------------------------------------+
-|											=====7====	|
-|	DROP FOREIGN KEY									|
-|														|
-+-------------------------------------------------------+		
-	ALTER TABLE tbl_rprt_user_view drop FOREIGN KEY FK_RPRT_UV
-	alter table tbl_all_type_attrs drop CONSTRAINT FK_F_NAME 
-+-------------------------------------------------------+
-|											=====8====	|
-|	ADD FOREIGNKEY										|
-|														|
-+-------------------------------------------------------+
-	ALTER TABLE Orders ADD FOREIGN KEY (PersonID) REFERENCES Persons(PersonID);
-	ALTER TABLE tbl_rprt_field add CONSTRAINT FK_RPRT_ID FOREIGN KEY (rprt_id)  REFERENCES tbl_rprt(id) ON DELETE cascade;
-	ALTER TABLE tbl_all_type_attrs add CONSTRAINT FK_F_NAME FOREIGN KEY (function_name)  REFERENCES tbl_all_objects(name) ON DELETE cascade ON UPDATE 	cascade;
++--------------------------------------------------------------------+
+|                                                ======4_of_13====== |
+| RENAME EXISTING COLUMN                                             |
+|                                                                    |
++--------------------------------------------------------------------+
 
-+-------------------------------------------------------+
-|											=====9====	|
-|	DROP CONSTRAINT										|
-|														|
-+-------------------------------------------------------+
-	ALTER TABLE tbl_rprt_field   DROP FOREIGN KEY FK_RPRT_NAME;
-	ALTER TABLE tbl_rprt_field   DROP CONSTRAINT  UC_Rprt_Field;
+Description: Rename an existing column.
+
+Example(s):
+
+    ALTER TABLE tbl_rprt_field RENAME COLUMN rprt_name TO rprt_id;
 
 
-+-------------------------------------------------------+
-|											=====10====	|
-|	CREATE STORED PROCEDURE								| 
-|														|
-+-------------------------------------------------------+
---without parameters
-DELIMITER //
++--------------------------------------------------------------------+
+|                                                ======5_of_13====== |
+| DROP EXISTING COLUMN                                               |
+|                                                                    |
++--------------------------------------------------------------------+
 
-CREATE PROCEDURE umtb_gn_rprt_ad()
-BEGIN
-	SELECT *  FROM umtb_rprt_ad;
-END //
+Description: Remove a column from an existing table.
 
-DELIMITER ;
+Example(s):
 
---from source file:
-	mysql> source /home/admin/umtb_gn_rprt_ad.sql
-	mysql> call umtb_gn_rprt_ad()
+    ALTER TABLE tbl_report_type DROP  description;
 
+
++--------------------------------------------------------------------+
+|                                                ======6_of_13====== |
+| ADD PRIMARY KEY                                                    |
+|                                                                    |
++--------------------------------------------------------------------+
+
+Description: Add a primary key to an existing table.
+
+Example(s):
+
+    ALTER TABLE tbl_rprt_uvc ADD PRIMARY KEY (ID);
+
+
++--------------------------------------------------------------------+
+|                                                ======7_of_13====== |
+| DROP FOREIGN KEY                                                   |
+|                                                                    |
++--------------------------------------------------------------------+
+
+Description: Remove a foreign key or named constraint.
+
+Example(s):
+
+    ALTER TABLE tbl_rprt_user_view drop FOREIGN KEY FK_RPRT_UV
+    alter table tbl_all_type_attrs drop CONSTRAINT FK_F_NAME
+
+
++--------------------------------------------------------------------+
+|                                                ======8_of_13====== |
+| ADD FOREIGN KEY                                                    |
+|                                                                    |
++--------------------------------------------------------------------+
+
+Description: Add foreign keys, including cascading delete or update rules.
+
+Example(s):
+
+    ALTER TABLE Orders ADD FOREIGN KEY (PersonID) REFERENCES Persons(PersonID);
+    ALTER TABLE tbl_rprt_field add CONSTRAINT FK_RPRT_ID FOREIGN KEY (rprt_id)  REFERENCES tbl_rprt(id) ON DELETE cascade;
+    ALTER TABLE tbl_all_type_attrs add CONSTRAINT FK_F_NAME FOREIGN KEY (function_name)  REFERENCES tbl_all_objects(name) ON DELETE cascade ON UPDATE   cascade;
+
+
++--------------------------------------------------------------------+
+|                                                ======9_of_13====== |
+| DROP CONSTRAINT                                                    |
+|                                                                    |
++--------------------------------------------------------------------+
+
+Description: Remove foreign keys or named constraints.
+
+Example(s):
+
+    ALTER TABLE tbl_rprt_field   DROP FOREIGN KEY FK_RPRT_NAME;
+    ALTER TABLE tbl_rprt_field   DROP CONSTRAINT  UC_Rprt_Field;
+
+
++--------------------------------------------------------------------+
+|                                               ======10_of_13====== |
+| CREATE STORED PROCEDURE                                            |
+|                                                                    |
++--------------------------------------------------------------------+
+
+Description: Create a stored procedure without parameters and execute it from the MySQL client.
+
+Example(s):
+
+    --without parameters
+    DELIMITER //
+
+    CREATE PROCEDURE umtb_gn_rprt_ad()
+    BEGIN
+    SELECT *  FROM umtb_rprt_ad;
+    END //
+
+    DELIMITER ;
+
+    --from source file:
+    mysql> source /home/admin/umtb_gn_rprt_ad.sql
+    mysql> call umtb_gn_rprt_ad()
+
+
++--------------------------------------------------------------------+
+|                                               ======11_of_13====== |
+| SHOW MYSQL PROCESS LIST                                            |
+|                                                                    |
++--------------------------------------------------------------------+
+
+Description: List active and sleeping MySQL sessions, including their current database and state.
+
+Example(s):
+
+    mysql --protocol=SOCKET -u root -p -e "SELECT ID, USER, DB, COMMAND, TIME, STATE FROM information_schema.PROCESSLIST;"
+
+Expected output (example):
+
+    Enter password:
+    +-----+-----------------------------+---------------------------------+---------+-------+------------------------+
+    | ID  | USER                        | DB                              | COMMAND | TIME  | STATE                  |
+    +-----+-----------------------------+---------------------------------+---------+-------+------------------------+
+    | 210 | oa_regression_source_reader | synthetic_enterprise            | Sleep   |   233 |                        |
+    | 211 | oa_regression_provisioner   | synthetic_enterprise_regression | Sleep   |     0 |                        |
+    | 213 | root                        | NULL                            | Query   |     0 | executing              |
+    |   5 | event_scheduler             | NULL                            | Daemon  | 95694 | Waiting on empty queue |
+    +-----+-----------------------------+---------------------------------+---------+-------+------------------------+
+
+Note: Session IDs, elapsed times and states vary. Sleep means the session is idle, not necessarily that its transaction is complete.
+
+
++--------------------------------------------------------------------+
+|                                               ======12_of_13====== |
+| MONITOR INNODB TRANSACTION PROGRESS                                |
+|                                                                    |
++--------------------------------------------------------------------+
+
+Description: Inspect an active InnoDB transaction and estimate progress against a known expected row count.
+
+Example(s):
+
+    mysql --protocol=SOCKET -u root -p -e "SELECT trx_mysql_thread_id, trx_state, trx_rows_modified, ROUND(trx_rows_modified * 100.0 / 342361, 2) AS progress_pct FROM information_schema.INNODB_TRX WHERE trx_mysql_thread_id=211;"
+
+Expected output (example):
+
+    Enter password:
+    +---------------------+-----------+-------------------+--------------+
+    | trx_mysql_thread_id | trx_state | trx_rows_modified | progress_pct |
+    +---------------------+-----------+-------------------+--------------+
+    |                 211 | RUNNING   |             90320 |        26.38 |
+    +---------------------+-----------+-------------------+--------------+
+
+Note: Replace 211 with the current session ID and 342361 with the expected row count. The percentage is an estimate, not proof of completion or commit. An empty result means no matching transaction is visible.
+
+
++--------------------------------------------------------------------+
+|                                               ======13_of_13====== |
+| VERIFY MYSQL ACCOUNT LOCK STATUS                                   |
+|                                                                    |
++--------------------------------------------------------------------+
+
+Description: Check whether selected MySQL accounts are locked against new connections.
+
+Example(s):
+
+    mysql --protocol=SOCKET -u root -p -e "SELECT User, Host, account_locked FROM mysql.user WHERE User IN ('oa_regression_source_reader', 'oa_regression_provisioner', 'oa_regression_verifier') ORDER BY User, Host;"
+
+Expected output (example):
+
+    Enter password:
+    +-----------------------------+--------------+----------------+
+    | User                        | Host         | account_locked |
+    +-----------------------------+--------------+----------------+
+    | oa_regression_provisioner   | 192.168.46.1 | Y              |
+    | oa_regression_source_reader | 192.168.46.1 | Y              |
+    | oa_regression_verifier      | 192.168.46.1 | Y              |
+    +-----------------------------+--------------+----------------+
+
+Note: Y = locked; N = unlocked. Verify all expected User/Host pairs are present. Locking an account does not terminate existing sessions.

@@ -1,185 +1,290 @@
-Environmental variables
-M2_HOME is used for both Maven 2 and 3
-//ant_install_from_source
-//https://ant.apache.org/manual/index.html
-export M2_HOME=/Users/xxx/sdk/apache-maven-3.0.5
-export M2=$M2_HOME/bin
-export MAVEN_OPTS="-Xmx1048m -Xms256"
-export PATH=$M2:$PATH
-//https://stackoverflow.com/questions/49398894/unable-to-compile-simple-java-10-java-11-project-with-maven
-//https://winterbe.com/posts/2018/08/29/migrate-maven-projects-to-java-11-jigsaw/
-maven log4j2.properties
-${sys:catalina.base}
-+-------------------------------------------------------+
-|														|
-|	WINDOWS ENVIRONMENT VARIABLES						|
-|														|
-+-------------------------------------------------------+
-	---Maven
-		MAVEN_HOME	c:\maven
-		PATH		%MAVEN_HOME%\bin
++--------------------------------------------------------------------+
+|                                                ======1_of_15====== |
+| UNIX ENVIRONMENT VARIABLES                                         |
+|                                                                    |
++--------------------------------------------------------------------+
+
+Description: Configure Maven environment variables and JVM options.
+
+Example(s):
+
+    Environmental variables
+    M2_HOME is used for both Maven 2 and 3
+    //ant_install_from_source
+    //https://ant.apache.org/manual/index.html
+    export M2_HOME=/Users/xxx/sdk/apache-maven-3.0.5
+    export M2=$M2_HOME/bin
+    export MAVEN_OPTS="-Xmx1048m -Xms256m"
+    export PATH=$M2:$PATH
+    //https://stackoverflow.com/questions/49398894/unable-to-compile-simple-java-10-java-11-project-with-maven
+    //https://winterbe.com/posts/2018/08/29/migrate-maven-projects-to-java-11-jigsaw/
 
 
-	---Ant
-		ANT_HOME	c:\ant
-		PATH		%ANT_HOME%\bin
++--------------------------------------------------------------------+
+|                                                ======2_of_15====== |
+| LOG4J2 - TOMCAT BASE                                               |
+|                                                                    |
++--------------------------------------------------------------------+
+
+Description: Reference the Tomcat base directory in Log4j2 configuration.
+
+Example(s):
+
+    maven log4j2.properties
+    ${sys:catalina.base}
 
 
-	---Gradle
-		GRADLE_HOME	c:\gradle
-		PATH		%GRADLE_HOME%\bin
++--------------------------------------------------------------------+
+|                                                ======3_of_15====== |
+| WINDOWS ENVIRONMENT VARIABLES                                      |
+|                                                                    |
++--------------------------------------------------------------------+
+
+Description: Configure Maven, Ant and Gradle environment variables.
+
+Example(s):
+
+    ---Maven
+        MAVEN_HOME  c:\maven
+        PATH        %MAVEN_HOME%\bin
 
 
-+-------------------------------------------------------+
-|														|
-|	DOWNLOAD ONLY DEPENDENCIES							|
-|														|
-+-------------------------------------------------------+
-1. create directory
-	mkdir project
-	cd project
-2. create pom.xml like showed in maven/downloadOnly
-	mvn dependency:copy-dependencies -DoutputDirectory=yourfoldername -Dhttps.protocols=TLSv1.2
-
-+-------------------------------------------------------+
-|														|
-|	CREATE MAVEN PROJECT								|
-|														|
-+-------------------------------------------------------+
-
----web
-mvn archetype:generate -DgroupId=reportRest  -DartifactId=reportRest -DarchetypeArtifactId=maven-archetype-webapp -DarchetypeVersion=1.0 -DinteractiveMode=false
-
----desktop/console
-mvn archetype:generate -DgroupId=idmx3RestFrontEnd  -DartifactId=idmManager3 -DarchetypeArtifactId=maven-archetype-quickstart -DarchetypeVersion=1.1 -DinteractiveMode=false
+    ---Ant
+        ANT_HOME    c:\ant
+        PATH        %ANT_HOME%\bin
 
 
-+-------------------------------------------------------+
-|														|
-|	SOURCE COMPILER PROPERTIES							|
-|														|
-+-------------------------------------------------------+
-
-	<properties>
-		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-		<maven.compiler.source>1.8</maven.compiler.source>
-		<maven.compiler.target>1.8</maven.compiler.target>
-	</properties>
-  
-	<properties>
-		<java.version>11</java.version>
-		<maven.compiler.release>${java.version}</maven.compiler.release>
-		<maven.compiler.source>${java.version}</maven.compiler.source>
-		<maven.compiler.target>${java.version}</maven.compiler.target>
-	</properties>
-  
-+-------------------------------------------------------+
-|														|
-|	INSTALL CUSTOM JAR LIBRARY IN LOCAL MAVEN			|
-|														|
-+-------------------------------------------------------+
-  
-  mvn install:install-file -Dfile=identityiq.jar -DgroupId=identityiq81 -DartifactId=identityiq -Dversion=8 -Dpackaging=jar
-
-================================================================================================================================
-
-https://maven.apache.org/plugins/maven-dependency-plugin/examples/copying-project-dependencies.html
-<plugins>
-  <plugin>
-    <groupId>org.apache.maven.plugins</groupId>
-    <artifactId>maven-dependency-plugin</artifactId>
-    <version>3.0.0</version>
-    <executions>
-      <execution>
-        <id>copy-dependencies</id>
-        <phase>package</phase>
-        <goals>
-          <goal>copy-dependencies</goal>
-        </goals>
-        <configuration>
-          <outputDirectory>${project.build.directory}/alternateLocation</outputDirectory>
-          <overWriteReleases>false</overWriteReleases>
-          <overWriteSnapshots>false</overWriteSnapshots>
-          <overWriteIfNewer>true</overWriteIfNewer>
-        </configuration>
-      </execution>
-    </executions>
-  </plugin>
-</plugins>
-
-And call maven within the command line mvn dependency:copy-dependencies
+    ---Gradle
+        GRADLE_HOME c:\gradle
+        PATH        %GRADLE_HOME%\bin
 
 
-Using following parameters for creating project from Archetype: maven-archetype-quickstart:1.4
++--------------------------------------------------------------------+
+|                                                ======4_of_15====== |
+| DOWNLOAD ONLY DEPENDENCIES                                         |
+|                                                                    |
++--------------------------------------------------------------------+
 
-Convert maven project to eclipse project
-mvn eclipse:eclipse
+Description: Download project dependencies into a selected directory.
 
-https://www.javadevjournal.com/spring-boot/multi-module-project-with-spring-boot/
+Example(s):
 
-BUILDING SINGLE MODULE PROJECT tutorial2
-
-	mvn archetype:generate -DgroupId=tutorial2  -DartifactId=tutorial2 -DarchetypeArtifactId=maven-archetype-quickstart -DarchetypeVersion=1.4 -DinteractiveMode=false
-	
-	
-================================================================================================================================
-
-MAKE PROJECT WEB
-
-	Change packaging of tutorial2 to <packaging>war</packaging>
-
-+-------------------------------------------------------+
-|														|
-|	BUILDING MULTI MODULE PROJECT tutorial2				|
-|														|
-+-------------------------------------------------------+
+    1. create directory
+        mkdir project
+        cd project
+    2. create pom.xml like showed in maven/downloadOnly
+        mvn dependency:copy-dependencies -DoutputDirectory=yourfoldername -Dhttps.protocols=TLSv1.2
 
 
-	mvn archetype:generate -DgroupId=tutorial2  -DartifactId=tutorial2 -DarchetypeArtifactId=maven-archetype-quickstart -DarchetypeVersion=1.4 -DinteractiveMode=false
++--------------------------------------------------------------------+
+|                                                ======5_of_15====== |
+| CREATE MAVEN PROJECT                                               |
+|                                                                    |
++--------------------------------------------------------------------+
 
-	Change packaging of tutorial2 to <packaging>pom</packaging>
+Description: Generate web or desktop/console projects using Maven archetypes.
 
-	cd tutorial2
-		mvn archetype:generate -DgroupId=tutorial2 -DartifactId=tutorial2-server -DarchetypeArtifactId=maven-archetype-quickstart -DarchetypeVersion=1.4 -DinteractiveMode=false
+Example(s):
 
-		Change packaging of tutorial2-server to <packaging>jar</packaging>
-]
-		mvn archetype:generate -DgroupId=tutorial2 -DartifactId=tutorial2-web -DarchetypeArtifactId=maven-archetype-quickstart -DarchetypeVersion=1.4 -DinteractiveMode=false
+    ---web
+    mvn archetype:generate -DgroupId=reportRest  -DartifactId=reportRest -DarchetypeArtifactId=maven-archetype-webapp -DarchetypeVersion=1.0 -DinteractiveMode=false
 
-		Change packaging of tutorial2-server to <packaging>war</packaging>
-	
-	parent module:	
-		mvn archetype:generate -DgroupId=gtableIntegration  -DartifactId=gtableIntegration -DarchetypeArtifactId=maven-archetype-quickstart -DarchetypeVersion=1.1 -DinteractiveMode=false
-		
-		child module:
-			mvn archetype:generate -DgroupId=gtableIntegration  -DartifactId=gtableAttemp1 -DarchetypeArtifactId=maven-archetype-quickstart -DarchetypeVersion=1.1 -DinteractiveMode=false
-		
-		
-================================================================================================================================		
+    ---desktop/console
+    mvn archetype:generate -DgroupId=idmx3RestFrontEnd  -DartifactId=idmManager3 -DarchetypeArtifactId=maven-archetype-quickstart -DarchetypeVersion=1.1 -DinteractiveMode=false
 
-Building angular multi module project myBootAngularV2
 
-mvn archetype:generate -DgroupId=myBootAngularV2  -DartifactId=myBootAngularV2 -DarchetypeArtifactId=maven-archetype-quickstart -DarchetypeVersion=1.4 -DinteractiveMode=false
++--------------------------------------------------------------------+
+|                                                ======6_of_15====== |
+| SOURCE COMPILER PROPERTIES                                         |
+|                                                                    |
++--------------------------------------------------------------------+
 
-Change packaging of myBootAngularV2 to <packaging>pom</packaging>
+Description: Configure Java 8 or Java 11 compiler properties in pom.xml.
 
-cd myBootAngularV2
-mvn archetype:generate -DgroupId=myBootAngularV2 -DartifactId=myBootAngularV2-backend -DarchetypeArtifactId=maven-archetype-quickstart -DarchetypeVersion=1.4 -DinteractiveMode=false
+Example(s):
 
-Change packaging of myBootAngularV2-server to <packaging>war</packaging>
+    <properties>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <maven.compiler.source>1.8</maven.compiler.source>
+        <maven.compiler.target>1.8</maven.compiler.target>
+    </properties>
 
-mvn archetype:generate -DgroupId=myBootAngularV2 -DartifactId=myBootAngularV2-frontend -DarchetypeArtifactId=maven-archetype-quickstart -DarchetypeVersion=1.4 -DinteractiveMode=false
+    <properties>
+        <java.version>11</java.version>
+        <maven.compiler.release>${java.version}</maven.compiler.release>
+        <maven.compiler.source>${java.version}</maven.compiler.source>
+        <maven.compiler.target>${java.version}</maven.compiler.target>
+    </properties>
 
-Change packaging of myBootAngularV2-server to <packaging>jar</packaging>
 
-+-------------------------------------------------------+
-|										======2======	|
-|	2. COMPILE MAIN METHOD FROM CMD`					|
-|														|
-+-------------------------------------------------------+
++--------------------------------------------------------------------+
+|                                                ======7_of_15====== |
+| INSTALL CUSTOM JAR LIBRARY IN LOCAL MAVEN                          |
+|                                                                    |
++--------------------------------------------------------------------+
 
-	"mvn compile exec:java" will compile and run the main method.
+Description: Install a custom JAR into the local Maven repository.
 
-Project is setup according to the standard Maven structure.
+Example(s):
 
-Generated source is in src/main/generated-sources
+    mvn install:install-file -Dfile=identityiq.jar -DgroupId=identityiq81 -DartifactId=identityiq -Dversion=8 -Dpackaging=jar
+
+
++--------------------------------------------------------------------+
+|                                                ======8_of_15====== |
+| COPY PROJECT DEPENDENCIES                                          |
+|                                                                    |
++--------------------------------------------------------------------+
+
+Description: Configure the dependency plugin to copy project dependencies.
+
+Example(s):
+
+    https://maven.apache.org/plugins/maven-dependency-plugin/examples/copying-project-dependencies.html
+    <plugins>
+      <plugin>
+        <groupId>org.apache.maven.plugins</groupId>
+        <artifactId>maven-dependency-plugin</artifactId>
+        <version>3.0.0</version>
+        <executions>
+          <execution>
+            <id>copy-dependencies</id>
+            <phase>package</phase>
+            <goals>
+              <goal>copy-dependencies</goal>
+            </goals>
+            <configuration>
+              <outputDirectory>${project.build.directory}/alternateLocation</outputDirectory>
+              <overWriteReleases>false</overWriteReleases>
+              <overWriteSnapshots>false</overWriteSnapshots>
+              <overWriteIfNewer>true</overWriteIfNewer>
+            </configuration>
+          </execution>
+        </executions>
+      </plugin>
+    </plugins>
+
+    And call maven within the command line mvn dependency:copy-dependencies
+
+
++--------------------------------------------------------------------+
+|                                                ======9_of_15====== |
+| CONVERT MAVEN PROJECT TO ECLIPSE PROJECT                           |
+|                                                                    |
++--------------------------------------------------------------------+
+
+Description: Generate Eclipse project metadata using the Maven Eclipse plugin.
+
+Example(s):
+
+    Convert maven project to eclipse project
+    mvn eclipse:eclipse
+
+
++--------------------------------------------------------------------+
+|                                               ======10_of_15====== |
+| BUILDING SINGLE MODULE PROJECT TUTORIAL2                           |
+|                                                                    |
++--------------------------------------------------------------------+
+
+Description: Generate a single-module project using the quickstart archetype.
+
+Example(s):
+
+    Using following parameters for creating project from Archetype: maven-archetype-quickstart:1.4
+    https://www.javadevjournal.com/spring-boot/multi-module-project-with-spring-boot/
+        mvn archetype:generate -DgroupId=tutorial2  -DartifactId=tutorial2 -DarchetypeArtifactId=maven-archetype-quickstart -DarchetypeVersion=1.4 -DinteractiveMode=false
+
+
++--------------------------------------------------------------------+
+|                                               ======11_of_15====== |
+| MAKE PROJECT WEB                                                   |
+|                                                                    |
++--------------------------------------------------------------------+
+
+Description: Set the project packaging to WAR.
+
+Example(s):
+
+    Change packaging of tutorial2 to <packaging>war</packaging>
+
+
++--------------------------------------------------------------------+
+|                                               ======12_of_15====== |
+| BUILDING MULTI MODULE PROJECT TUTORIAL2                            |
+|                                                                    |
++--------------------------------------------------------------------+
+
+Description: Generate a parent project and child modules with JAR and WAR packaging.
+
+Example(s):
+
+    mvn archetype:generate -DgroupId=tutorial2  -DartifactId=tutorial2 -DarchetypeArtifactId=maven-archetype-quickstart -DarchetypeVersion=1.4 -DinteractiveMode=false
+
+    Change packaging of tutorial2 to <packaging>pom</packaging>
+
+    cd tutorial2
+        mvn archetype:generate -DgroupId=tutorial2 -DartifactId=tutorial2-server -DarchetypeArtifactId=maven-archetype-quickstart -DarchetypeVersion=1.4 -DinteractiveMode=false
+
+        Change packaging of tutorial2-server to <packaging>jar</packaging>
+        mvn archetype:generate -DgroupId=tutorial2 -DartifactId=tutorial2-web -DarchetypeArtifactId=maven-archetype-quickstart -DarchetypeVersion=1.4 -DinteractiveMode=false
+
+        Change packaging of tutorial2-web to <packaging>war</packaging>
+
+
++--------------------------------------------------------------------+
+|                                               ======13_of_15====== |
+| BUILDING MULTI MODULE PROJECT GTABLEINTEGRATION                    |
+|                                                                    |
++--------------------------------------------------------------------+
+
+Description: Generate parent and child projects using the quickstart archetype.
+
+Example(s):
+
+    parent module:
+        mvn archetype:generate -DgroupId=gtableIntegration  -DartifactId=gtableIntegration -DarchetypeArtifactId=maven-archetype-quickstart -DarchetypeVersion=1.1 -DinteractiveMode=false
+
+        child module:
+            mvn archetype:generate -DgroupId=gtableIntegration  -DartifactId=gtableAttemp1 -DarchetypeArtifactId=maven-archetype-quickstart -DarchetypeVersion=1.1 -DinteractiveMode=false
+
+
++--------------------------------------------------------------------+
+|                                               ======14_of_15====== |
+| BUILDING ANGULAR MULTI MODULE PROJECT                              |
+|                                                                    |
++--------------------------------------------------------------------+
+
+Description: Generate parent, backend and frontend Maven projects.
+
+Example(s):
+
+    mvn archetype:generate -DgroupId=myBootAngularV2  -DartifactId=myBootAngularV2 -DarchetypeArtifactId=maven-archetype-quickstart -DarchetypeVersion=1.4 -DinteractiveMode=false
+
+    Change packaging of myBootAngularV2 to <packaging>pom</packaging>
+
+    cd myBootAngularV2
+    mvn archetype:generate -DgroupId=myBootAngularV2 -DartifactId=myBootAngularV2-backend -DarchetypeArtifactId=maven-archetype-quickstart -DarchetypeVersion=1.4 -DinteractiveMode=false
+
+    Change packaging of myBootAngularV2-backend to <packaging>war</packaging>
+
+    mvn archetype:generate -DgroupId=myBootAngularV2 -DartifactId=myBootAngularV2-frontend -DarchetypeArtifactId=maven-archetype-quickstart -DarchetypeVersion=1.4 -DinteractiveMode=false
+
+    Change packaging of myBootAngularV2-frontend to <packaging>jar</packaging>
+
+
++--------------------------------------------------------------------+
+|                                               ======15_of_15====== |
+| COMPILE AND RUN MAIN METHOD FROM CMD                               |
+|                                                                    |
++--------------------------------------------------------------------+
+
+Description: Compile the project and run its main method using Maven.
+
+Example(s):
+
+        "mvn compile exec:java" will compile and run the main method.
+
+    Project is setup according to the standard Maven structure.
+
+    Generated source is in src/main/generated-sources
